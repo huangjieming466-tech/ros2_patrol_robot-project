@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="hjjrobot">
+
+<!-- base part -->
+<xacro:include filename="$(find hjjbot_description)/URDF/hjjbot/base.urdf.xacro"/>
+
+<!-- sensor part -->
+<xacro:include filename="$(find hjjbot_description)/URDF/hjjbot/sensor/camera.urdf.xacro"/>
+<xacro:include filename="$(find hjjbot_description)/URDF/hjjbot/sensor/imu.urdf.xacro"/>
+<xacro:include filename="$(find hjjbot_description)/URDF/hjjbot/sensor/laser.urdf.xacro"/>
+<!-- actuator part -->
+<xacro:include filename="$(find hjjbot_description)/URDF/hjjbot/actuator/wheel.urdf.xacro"/>
+<xacro:include filename="$(find hjjbot_description)/URDF/hjjbot/actuator/caster.urdf.xacro"/>
+
+<!-- plugins -->
+<xacro:include filename="$(find hjjbot_description)/URDF/hjjbot/plugins/gazebo_control_plugin.xacro"/>  
+<xacro:include filename="$(find hjjbot_description)/URDF/hjjbot/plugins/gazebo_sensor_plugin.xacro"/> 
+
+<xacro:include filename="$(find hjjbot_description)/URDF/hjjbot/hjjbot_ros2_control.xacro"/>
+
+<!-- intergret together and input paramters -->
+<xacro:base_xacro length="0.12"  radius="0.10"/>
+<xacro:imu_xacro xyz="0.0 0.0 0.02"/>
+<xacro:camera_xacro xyz="0.10 0.0 0.075"/>
+<xacro:laser_xacro xyz="0.0 0.0 0.1"/>
+
+<xacro:wheel_xacro wheel_name="left_wheel" xyz="0.0 0.10 -0.06"/>
+<xacro:wheel_xacro wheel_name="right_wheel" xyz="0.0 -0.10 -0.06"/>
+
+
+<!-- why 0.076 to make sure the bottom of the caster the same plane with the wheel_link -->
+<xacro:caster_xacro caster_name="front_caster" xyz="0.08 0.0 -0.076"/>
+<xacro:caster_xacro caster_name="back_caster" xyz="-0.08 0.0 -0.076"/>
+
+<!-- <xacro:gazebo_control_plugin/>  -->
+<xacro:gazebo_sensor_plugin/> 
+<xacro:hjjbot_ros2_control/>  
+</robot>

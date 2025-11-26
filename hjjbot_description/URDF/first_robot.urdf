@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<robot name="first_robot">
+    <!-- body of robot  -->
+    <link name="base_link">
+        <!-- link outlook description -->
+        <visual>
+            <!-- translation and rotation by itself -->
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <!-- geometry shape -->
+            <geometry>
+                <!-- cylinder radius and height -->
+                <cylinder radius="0.1" length="0.12"/>
+            </geometry>
+
+            <!-- material colour -->
+            <material name="white">
+                <color rgba="1.0 1.0 1.0 0.5"/>
+            </material>
+
+            
+        </visual>
+        
+    </link>
+    <!-- robot imu link -->
+    <link name="imu_link">
+        <!-- link outlook description -->
+        <visual>
+            <!-- translation and rotation by itself -->
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <!-- geometry shape -->
+            <geometry>
+                <!-- cylinder radius and height -->
+                <box size="0.02 0.02 0.02"/> 
+            </geometry>
+
+            <!-- material colour -->
+            <material name="black">
+                <color rgba="0.0 0.0 0.0 0.5"/>
+            </material>
+
+            
+        </visual>
+    </link>
+
+        <!-- joint to combine component -->
+        <joint name="imu_joint" type="fixed">
+            <origin xyz="0.0 0.0 0.03" rpy="0.0 0.0 0.0"/>
+            <parent link="base_link"/>
+            <child link="imu_link"/>
+         
+        </joint>
+</robot>

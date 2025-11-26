@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" >
+    <xacro:include filename="$(find hjjbot_description)/URDF/hjjbot/common_inertia.xacro"/>
+
+    <xacro:macro name="base_xacro" params="length radius">
+        <link name="base_footprint" />
+
+    <!-- body of robot  -->
+        <link name="base_link">
+            <!-- link outlook description -->
+            <visual>
+                <!-- translation and rotation by itself -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <!-- geometry shape -->
+                <geometry>
+                    <!-- cylinder radius and height -->
+                    <cylinder radius="${radius}" length="${length}"/>
+                </geometry>
+
+                <!-- material colour -->
+                <material name="white">
+                    <color rgba="1.0 1.0 1.0 0.5"/>
+                </material>
+
+                
+            </visual>
+
+            <collision>
+                      <!-- translation and rotation by itself -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <!-- geometry shape -->
+                <geometry>
+                    <!-- cylinder radius and height -->
+                    <cylinder radius="${radius}" length="${length}"/>
+                </geometry>
+
+                <!-- material colour -->
+                <material name="white">
+                    <color rgba="1.0 1.0 1.0 0.5"/>
+                </material>
+            </collision>
+            
+            <xacro:cylinder_inertia m="1.0" r="${radius}" h="${length}"/>
+
+        </link>
+        <!-- 投影base_link 到地面的距离 -->
+        <joint name="joint_name" type="fixed">
+            <origin xyz="0.0 0.0 ${length/2.0+0.032-0.001}" rpy="0.0 0.0 0.0"/>
+            <parent link="base_footprint"/>
+            <child link="base_link"/>
+          
+        </joint>
+    </xacro:macro>   
+
+  
+
+        
+</robot>

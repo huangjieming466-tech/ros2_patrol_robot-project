@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" >
+    <xacro:macro name="caster_xacro" params="caster_name xyz">
+        <!-- robot imu link -->
+        <link name="${caster_name}_link">
+            <!-- link outlook description -->
+            <visual>
+                <!-- translation and rotation by itself rpy for the thickness-->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <!-- geometry shape -->
+                <geometry>
+                    <!-- cylinder radius and height -->
+                
+                
+                    <sphere radius="0.016"/>
+                    
+                    
+                </geometry>
+
+                <!-- material colour -->
+                <material name="yellow">
+                    <color rgba="1.0 1.0 0.0 0.8"/>
+                </material>
+
+                
+            </visual>
+
+            <collision>
+                      <!-- translation and rotation by itself rpy for the thickness-->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <!-- geometry shape -->
+                <geometry>
+                    <!-- cylinder radius and height -->
+                
+                
+                    <sphere radius="0.016"/>
+                    
+                    
+                </geometry>
+
+                <!-- material colour -->
+                <material name="yellow">
+                    <color rgba="1.0 1.0 0.0 0.8"/>
+                </material>
+
+            </collision>
+
+
+            <xacro:sphere_inertia m="0.05" r="0.016"/>
+        </link>
+
+        
+        <!-- joint to combine component -->
+        <joint name="${caster_name}_joint" type="fixed">
+            <origin xyz="${xyz}"  rpy="0.0 0.0 0.0"/>
+            <parent link="base_link"/>
+            <child link="${caster_name}_link"/>
+            <!-- when rotation continuous need axis to declare rotate on which axis -->
+           
+         
+        </joint>
+
+        <gazebo reference="${caster_name}_link">
+            <mu1 value="0.0"/>
+            <mu2 value="0.0"/>
+            <kp value="1000000000.0"/>
+            <kd value="1.0"/>
+        </gazebo> 
+        
+    </xacro:macro>  
+    <!-- xiangdangyufuzhi -->
+
+
+        
+</robot>
